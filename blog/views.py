@@ -1,6 +1,8 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from .models import Post
 from .form import PostForm
+from .serializers import PostSerializer
+from rest_framework.viewsets import ModelViewSet
 
 
 # READ (List)
@@ -43,3 +45,8 @@ def post_delete(request, pk):
         post.delete()
         return redirect('post_list')
     return render(request, 'blog/post_confirm_delete.html',{'post':post})
+
+
+class PostViewSet(ModelViewSet):
+    queryset = Post.objects.all()
+    serializer_class = PostSerializer
